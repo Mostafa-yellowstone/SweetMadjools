@@ -6,7 +6,7 @@ Premium Medjool dates e-commerce experience — animated luxury storefront.
 
 After pushing to GitHub and enabling Pages, your site will be at:
 
-`https://YOUR_USERNAME.github.io/SweetMadjool/`
+`https://mostafa-yellowstone.github.io/SweetMadjools/`
 
 ## Local preview
 
@@ -24,7 +24,7 @@ Then visit http://localhost:8080
 ### 1. Create a GitHub repository
 
 1. Go to [github.com/new](https://github.com/new)
-2. Name it `SweetMadjool` (or any name you prefer)
+2. Name it `SweetMadjools`
 3. Leave it **empty** — do not add README, .gitignore, or license
 4. Click **Create repository**
 
@@ -36,11 +36,11 @@ git init
 git add .
 git commit -m "Initial commit: Sweet Medjools storefront"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/SweetMadjool.git
+git remote add origin https://github.com/Mostafa-yellowstone/SweetMadjools.git
 git push -u origin main
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username.
+Your live site will be: **https://mostafa-yellowstone.github.io/SweetMadjools/**
 
 ### 3. Enable GitHub Pages
 
