@@ -42,19 +42,21 @@ git push -u origin main
 
 Your live site will be: **https://mostafa-yellowstone.github.io/SweetMadjools/**
 
-### 3. Enable GitHub Pages
+### 3. Enable GitHub Pages (required once)
 
 1. Open your repo on GitHub
 2. Go to **Settings** → **Pages**
-3. Under **Build and deployment** → **Source**, choose **GitHub Actions**
-4. The workflow runs automatically on push — your site goes live in 1–2 minutes
+3. Under **Build and deployment** → **Source**, select **GitHub Actions**
+4. Go to **Actions** → **Deploy to GitHub Pages** → **Re-run all jobs**
 
-Or set Source to **Deploy from a branch** → branch `main` → folder `/ (root)`.
+If you see `Get Pages site failed` / `Not Found`, Pages is not enabled yet — step 3 fixes it.
+
+Your live site will be: **https://mostafa-yellowstone.github.io/SweetMadjools/**
 
 ## Project structure
 
 ```
-SweetMadjool/
+SweetMadjools/
 ├── index.html          # Main storefront
 ├── assets/
 │   ├── css/style.css
