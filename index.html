@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sweet Medjools – World's finest premium Medjool dates. Handpicked luxury dates crafted for extraordinary taste. Shop our award-winning collection." />
+  <meta name="keywords" content="premium medjool dates, luxury dates, Sweet Medjools, buy medjool dates online, best dates" />
+  <meta property="og:title" content="Sweet Medjools – Nature's Finest Luxury Dates" />
+  <meta property="og:description" content="Handpicked Premium Medjool Dates Crafted For Extraordinary Taste." />
+  <meta property="og:type" content="website" />
+  <title>Sweet Medjools – Nature's Finest Luxury Dates</title>
+  <link rel="icon" href="assets/images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============ LOADER ============ -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="logo-wrapper loader-logo-wrap">
+        <img src="assets/images/logo.png" alt="Sweet Medjools Logo" class="loader-logo" />
+      </div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Crafting Luxury…</p>
+    </div>
+  </div>
+
+
+  <!-- ============ CART PANEL ============ -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <aside id="cart-panel" class="cart-panel">
+    <div class="cart-panel-header">
+      <h3>Your Cart <span id="cart-count" class="cart-badge">0</span></h3>
+      <button id="cart-close" class="cart-close" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🌴</div>
+        <p>Your cart is empty</p>
+        <a href="#products" class="btn-primary btn-sm cart-shop-btn">Start Shopping</a>
+      </div>
+    </div>
+    <div id="cart-footer" class="cart-footer" style="display:none">
+      <div class="cart-coupon">
+        <input type="text" id="coupon-input" placeholder="Enter coupon code…" class="coupon-input" />
+        <button id="apply-coupon" class="btn-outline btn-sm">Apply</button>
+      </div>
+      <div class="cart-totals">
+        <div class="cart-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="cart-row cart-shipping"><span>Shipping</span><span>Free</span></div>
+        <div class="cart-row cart-total-row"><span>Total</span><span id="total">$0.00</span></div>
+      </div>
+      <div class="cart-upsell">
+        <p class="upsell-label">✨ Complete your luxury set</p>
+        <div class="upsell-product">
+          <img src="assets/images/product-3.png" alt="Stuffed Dates" />
+          <div>
+            <p>Pistachio Stuffed Dates</p>
+            <span>$34.99</span>
+          </div>
+          <button class="upsell-add" data-product="Pistachio Stuffed Dates" data-price="34.99" data-img="assets/images/product-3.png">+</button>
+        </div>
+      </div>
+      <button id="checkout-btn" class="btn-primary btn-full">Proceed to Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- ============ NAV ============ -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-wrapper">
+          <img src="assets/images/logo.png" alt="Sweet Medjools" />
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#categories">Collections</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#nutrition">Benefits</a></li>
+        <li><a href="#gifts">Gifts</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" aria-label="Search" id="search-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="nav-icon-btn" aria-label="Wishlist" id="wishlist-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="nav-icon-btn cart-trigger" aria-label="Cart" id="cart-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="nav-cart-count" class="nav-badge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu">
+      <ul>
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#categories">Collections</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#nutrition">Benefits</a></li>
+        <li><a href="#gifts">Gifts</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero" class="hero">
+    <canvas id="particles-canvas" class="particles-canvas"></canvas>
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge animate-fade-up">
+        <span>✦</span> Handpicked Since 2018 <span>✦</span>
+      </div>
+      <h1 class="hero-headline animate-fade-up delay-1">
+        Nature's Finest<br /><span class="hero-headline-gold">Luxury Dates</span>
+      </h1>
+      <p class="hero-sub animate-fade-up delay-2">
+        Handpicked Premium Medjool Dates Crafted<br />For Extraordinary Taste.
+      </p>
+      <div class="hero-ctas animate-fade-up delay-3">
+        <a href="#products" class="btn-primary btn-hero" id="shop-now-btn">
+          <span>Shop Now</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#story" class="btn-ghost btn-hero">
+          <span>Explore Collection</span>
+        </a>
+      </div>
+      <div class="hero-stats animate-fade-up delay-4">
+        <div class="hero-stat">
+          <span class="stat-num" data-target="50000">0</span><span class="stat-num">+</span>
+          <p>Happy Customers</p>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-num" data-target="25">0</span><span class="stat-num">+</span>
+          <p>Premium Varieties</p>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-num" data-target="40">0</span><span class="stat-num">+</span>
+          <p>Countries Shipped</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image animate-float">
+      <div class="hero-glow"></div>
+      <img src="assets/images/hero-dates.png" alt="Premium Medjool Dates" class="hero-dates-img" />
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-wheel"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE STRIP ============ -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>✦ HANDPICKED FROM THE FINEST FARMS</span>
+      <span>✦ PREMIUM MEDJOOL DATES</span>
+      <span>✦ SHIPPED WORLDWIDE</span>
+      <span>✦ NATURALLY SWEETENED</span>
+      <span>✦ AWARD-WINNING QUALITY</span>
+      <span>✦ HANDPICKED FROM THE FINEST FARMS</span>
+      <span>✦ PREMIUM MEDJOOL DATES</span>
+      <span>✦ SHIPPED WORLDWIDE</span>
+      <span>✦ NATURALLY SWEETENED</span>
+      <span>✦ AWARD-WINNING QUALITY</span>
+    </div>
+  </div>
+
+  <!-- ============ FEATURED PRODUCTS ============ -->
+  <section id="products" class="section products-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Our Collection</span>
+        <h2 class="section-title reveal-text">Featured <span class="gold-text">Products</span></h2>
+        <p class="section-sub">Each date is a masterpiece — hand-selected for perfect size, moisture, and sweetness.</p>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="classic">Classic</button>
+        <button class="filter-tab" data-filter="stuffed">Stuffed</button>
+        <button class="filter-tab" data-filter="gift">Gift Sets</button>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card reveal-card" data-category="classic">
+          <div class="product-badge">Best Seller</div>
+          <div class="product-img-wrap">
+            <img src="assets/images/product-1.png" alt="Premium Classic Medjool Dates" class="product-img" />
+            <div class="product-overlay">
+              <button class="quick-view-btn" data-product-id="1">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Classic Collection</span>
+            <h3 class="product-name">Royal Medjool Dates</h3>
+            <div class="product-stars">★★★★★ <span>(284)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">$29.99</span>
+              <span class="product-price-old">$39.99</span>
+            </div>
+            <button class="add-to-cart btn-gold" data-product="Royal Medjool Dates" data-price="29.99" data-img="assets/images/product-1.png">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card reveal-card" data-category="gift">
+          <div class="product-badge product-badge-new">New</div>
+          <div class="product-img-wrap">
+            <img src="assets/images/product-2.png" alt="Luxury Medjool Gift Box" class="product-img" />
+            <div class="product-overlay">
+              <button class="quick-view-btn" data-product-id="2">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Gift Sets</span>
+            <h3 class="product-name">Luxury Gift Box</h3>
+            <div class="product-stars">★★★★★ <span>(156)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">$59.99</span>
+            </div>
+            <button class="add-to-cart btn-gold" data-product="Luxury Gift Box" data-price="59.99" data-img="assets/images/product-2.png">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card reveal-card" data-category="stuffed">
+          <div class="product-badge product-badge-premium">Premium</div>
+          <div class="product-img-wrap">
+            <img src="assets/images/product-3.png" alt="Pistachio Stuffed Dates" class="product-img" />
+            <div class="product-overlay">
+              <button class="quick-view-btn" data-product-id="3">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Stuffed Collection</span>
+            <h3 class="product-name">Pistachio Stuffed Dates</h3>
+            <div class="product-stars">★★★★★ <span>(312)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">$34.99</span>
+              <span class="product-price-old">$44.99</span>
+            </div>
+            <button class="add-to-cart btn-gold" data-product="Pistachio Stuffed Dates" data-price="34.99" data-img="assets/images/product-3.png">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card reveal-card" data-category="classic">
+          <div class="product-img-wrap">
+            <img src="assets/images/hero-dates.png" alt="Medjool Dates Bulk" class="product-img" />
+            <div class="product-overlay">
+              <button class="quick-view-btn" data-product-id="4">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Classic Collection</span>
+            <h3 class="product-name">Signature Medjool 2kg</h3>
+            <div class="product-stars">★★★★★ <span>(198)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">$49.99</span>
+            </div>
+            <button class="add-to-cart btn-gold" data-product="Signature Medjool 2kg" data-price="49.99" data-img="assets/images/hero-dates.png">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORIES ============ -->
+  <section id="categories" class="section categories-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Curated For You</span>
+        <h2 class="section-title reveal-text">Our <span class="gold-text">Collections</span></h2>
+      </div>
+      <div class="categories-grid">
+        <div class="category-card category-large reveal-card">
+          <img src="assets/images/product-1.png" alt="Classic Collection" />
+          <div class="category-overlay">
+            <h3>Classic Selection</h3>
+            <p>Pure, natural perfection</p>
+            <a href="#products" class="btn-ghost btn-sm">Explore →</a>
+          </div>
+        </div>
+        <div class="category-card reveal-card">
+          <img src="assets/images/product-3.png" alt="Stuffed Dates" />
+          <div class="category-overlay">
+            <h3>Stuffed Delights</h3>
+            <p>Artisan filled creations</p>
+            <a href="#products" class="btn-ghost btn-sm">Explore →</a>
+          </div>
+        </div>
+        <div class="category-card reveal-card">
+          <img src="assets/images/product-2.png" alt="Gift Boxes" />
+          <div class="category-overlay">
+            <h3>Gift Boxes</h3>
+            <p>The perfect luxury gift</p>
+            <a href="#products" class="btn-ghost btn-sm">Explore →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY SWEET MEDJOOLS ============ -->
+  <section id="why" class="section why-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">The Difference</span>
+        <h2 class="section-title reveal-text">Why <span class="gold-text">Sweet Medjools</span></h2>
+        <p class="section-sub">We obsess over every detail so you experience perfection in every bite.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal-card">
+          <div class="why-icon">🌴</div>
+          <h3>Farm to Table</h3>
+          <p>Directly sourced from premium farms with decades of expertise in growing the world's finest Medjool dates.</p>
+        </div>
+        <div class="why-card reveal-card">
+          <div class="why-icon">🏆</div>
+          <h3>Award-Winning Quality</h3>
+          <p>Recognized internationally for exceptional quality, size, and natural sweetness that surpasses all standards.</p>
+        </div>
+        <div class="why-card reveal-card">
+          <div class="why-icon">🚚</div>
+          <h3>Global Shipping</h3>
+          <p>Carefully packaged and shipped to 40+ countries with temperature-controlled delivery to preserve freshness.</p>
+        </div>
+        <div class="why-card reveal-card">
+          <div class="why-icon">✅</div>
+          <h3>Quality Guaranteed</h3>
+          <p>100% satisfaction guarantee. If you're not delighted, we'll make it right — no questions asked.</p>
+        </div>
+        <div class="why-card reveal-card">
+          <div class="why-icon">🌿</div>
+          <h3>100% Natural</h3>
+          <p>No preservatives, no additives, no artificial anything. Just pure nature's finest dates as they should be.</p>
+        </div>
+        <div class="why-card reveal-card">
+          <div class="why-icon">💎</div>
+          <h3>Luxury Packaging</h3>
+          <p>Each order arrives in bespoke premium packaging designed to make an unforgettable first impression.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FARM STORY ============ -->
+  <section id="story" class="section story-section">
+    <div class="story-content">
+      <div class="story-text reveal-slide-left">
+        <span class="section-label">Our Heritage</span>
+        <h2 class="section-title">From Desert Oasis<br /><span class="gold-text">To Your Table</span></h2>
+        <p>Nestled in the sun-kissed valleys of the Middle East, our dates grow where the ancient wisdom of generational farmers meets the perfect confluence of climate, soil, and care.</p>
+        <p>Every tree is nurtured for years before yielding its treasure. Every date is hand-harvested at peak ripeness. Every package tells a story of dedication to perfection.</p>
+        <div class="story-stats">
+          <div class="story-stat">
+            <span class="story-stat-num" data-target="6">0</span><span>+</span>
+            <p>Years Growing</p>
+          </div>
+          <div class="story-stat">
+            <span class="story-stat-num" data-target="500">0</span><span>+</span>
+            <p>Acres of Farmland</p>
+          </div>
+          <div class="story-stat">
+            <span class="story-stat-num" data-target="3">0</span><span>rd</span>
+            <p>Generation Farmers</p>
+          </div>
+        </div>
+        <a href="#contact" class="btn-primary">Our Full Story →</a>
+      </div>
+      <div class="story-image reveal-slide-right">
+        <div class="story-img-wrap">
+          <img src="assets/images/farm-story.png" alt="Sweet Medjools Farm" />
+          <div class="story-img-badge">
+            <div class="story-badge-inner">
+              <span>Est.</span>
+              <strong>2018</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NUTRITION ============ -->
+  <section id="nutrition" class="section nutrition-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Nature's Superfood</span>
+        <h2 class="section-title reveal-text">Packed With <span class="gold-text">Goodness</span></h2>
+        <p class="section-sub">Medjool dates aren't just delicious — they're nature's most complete superfood.</p>
+      </div>
+      <div class="nutrition-layout">
+        <div class="nutrition-image reveal-slide-left">
+          <div class="nutrition-orb"></div>
+          <img src="assets/images/product-1.png" alt="Nutrition rich dates" />
+        </div>
+        <div class="nutrition-facts reveal-slide-right">
+          <div class="nutrition-fact">
+            <div class="nutrition-bar-wrap">
+              <div class="nutrition-label">
+                <span>Natural Energy</span>
+                <span>92%</span>
+              </div>
+              <div class="nutrition-bar"><div class="nutrition-fill" data-width="92"></div></div>
+            </div>
+            <p>Dates provide sustained energy from natural sugars — glucose, fructose, and sucrose — without the crash.</p>
+          </div>
+          <div class="nutrition-fact">
+            <div class="nutrition-bar-wrap">
+              <div class="nutrition-label">
+                <span>Potassium Rich</span>
+                <span>88%</span>
+              </div>
+              <div class="nutrition-bar"><div class="nutrition-fill" data-width="88"></div></div>
+            </div>
+            <p>High potassium content supports heart health and helps regulate blood pressure naturally.</p>
+          </div>
+          <div class="nutrition-fact">
+            <div class="nutrition-bar-wrap">
+              <div class="nutrition-label">
+                <span>Dietary Fiber</span>
+                <span>76%</span>
+              </div>
+              <div class="nutrition-bar"><div class="nutrition-fill" data-width="76"></div></div>
+            </div>
+            <p>Excellent source of dietary fiber that promotes digestive health and keeps you feeling satisfied.</p>
+          </div>
+          <div class="nutrition-fact">
+            <div class="nutrition-bar-wrap">
+              <div class="nutrition-label">
+                <span>Antioxidants</span>
+                <span>84%</span>
+              </div>
+              <div class="nutrition-bar"><div class="nutrition-fill" data-width="84"></div></div>
+            </div>
+            <p>Rich in powerful antioxidants including flavonoids, carotenoids, and phenolic acid.</p>
+          </div>
+          <div class="nutrition-badges">
+            <span class="nutrition-badge">🌿 Vegan</span>
+            <span class="nutrition-badge">🚫 Gluten-Free</span>
+            <span class="nutrition-badge">✅ Non-GMO</span>
+            <span class="nutrition-badge">🍃 No Additives</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section id="reviews" class="section reviews-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">What Our Customers Say</span>
+        <h2 class="section-title reveal-text">Stories of <span class="gold-text">Delight</span></h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card reveal-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"The most incredible dates I have ever tasted. The texture, the sweetness, the size — everything is beyond perfect. These are luxury dates in every sense."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">SA</div>
+            <div>
+              <strong>Sarah Al-Mansouri</strong>
+              <span>Dubai, UAE</span>
+            </div>
+            <div class="review-verified">✓ Verified</div>
+          </div>
+        </div>
+        <div class="review-card review-card-featured reveal-card">
+          <div class="review-quote">❝</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"I gifted these to my clients for Eid and received more compliments on the packaging and quality than any gift I've ever given. Sweet Medjools is a class above."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">MK</div>
+            <div>
+              <strong>Mohammed Al-Khalidi</strong>
+              <span>Riyadh, KSA</span>
+            </div>
+            <div class="review-verified">✓ Verified</div>
+          </div>
+        </div>
+        <div class="review-card reveal-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"As a nutritionist, I recommend these dates to all my clients. The quality is unmatched and I love that there are no additives whatsoever. Pure, perfect nature."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">LP</div>
+            <div>
+              <strong>Lisa Petrov</strong>
+              <span>London, UK</span>
+            </div>
+            <div class="review-verified">✓ Verified</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-overall">
+        <div class="overall-score">4.9</div>
+        <div class="overall-stars">★★★★★</div>
+        <p>Based on <strong>750+</strong> verified reviews</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GIFT BOXES ============ -->
+  <section id="gifts" class="section gifts-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Premium Gifting</span>
+        <h2 class="section-title reveal-text">Luxury <span class="gold-text">Gift Boxes</span></h2>
+        <p class="section-sub">The gift that leaves a lasting impression. Perfect for every occasion.</p>
+      </div>
+      <div class="gifts-grid">
+        <div class="gift-card reveal-card">
+          <div class="gift-ribbon">Corporate</div>
+          <img src="assets/images/product-2.png" alt="Corporate Gift Box" />
+          <h3>Corporate Elite Box</h3>
+          <p>Premium dates in a bespoke branded box for corporate gifting and client appreciation.</p>
+          <div class="gift-price">From $89.99</div>
+          <button class="add-to-cart btn-primary" data-product="Corporate Elite Box" data-price="89.99" data-img="assets/images/product-2.png">Order Now</button>
+        </div>
+        <div class="gift-card gift-card-featured reveal-card">
+          <div class="gift-ribbon gift-ribbon-gold">Most Popular</div>
+          <img src="assets/images/product-1.png" alt="Luxury Celebration Box" />
+          <h3>Luxury Celebration Box</h3>
+          <p>Our signature masterpiece — a full curated collection of finest dates in opulent presentation.</p>
+          <div class="gift-price">From $149.99</div>
+          <button class="add-to-cart btn-gold" data-product="Luxury Celebration Box" data-price="149.99" data-img="assets/images/product-1.png">Order Now</button>
+        </div>
+        <div class="gift-card reveal-card">
+          <div class="gift-ribbon">Seasonal</div>
+          <img src="assets/images/product-3.png" alt="Seasonal Gift Set" />
+          <h3>Artisan Stuffed Set</h3>
+          <p>A curated collection of our finest stuffed dates — pistachio, almond, and walnut varieties.</p>
+          <div class="gift-price">From $69.99</div>
+          <button class="add-to-cart btn-primary" data-product="Artisan Stuffed Set" data-price="69.99" data-img="assets/images/product-3.png">Order Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTAGRAM GALLERY ============ -->
+  <section class="section insta-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">@sweetmedjools</span>
+        <h2 class="section-title reveal-text">Follow The <span class="gold-text">Journey</span></h2>
+      </div>
+      <div class="insta-grid">
+        <div class="insta-item reveal-card">
+          <img src="assets/images/product-1.png" alt="Instagram 1" />
+          <div class="insta-overlay">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </div>
+        </div>
+        <div class="insta-item reveal-card">
+          <img src="assets/images/farm-story.png" alt="Instagram 2" />
+          <div class="insta-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+        </div>
+        <div class="insta-item reveal-card">
+          <img src="assets/images/product-3.png" alt="Instagram 3" />
+          <div class="insta-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+        </div>
+        <div class="insta-item reveal-card">
+          <img src="assets/images/product-2.png" alt="Instagram 4" />
+          <div class="insta-overlay"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Got Questions?</span>
+        <h2 class="section-title reveal-text">Frequently Asked <span class="gold-text">Questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal-card">
+          <button class="faq-question" aria-expanded="false">
+            <span>How are your Medjool dates sourced?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Our dates are hand-selected directly from premium farms in Jordan, Morocco, and California — regions renowned for producing the world's finest Medjool dates. We work directly with third-generation farming families who have perfected their craft over decades.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal-card">
+          <button class="faq-question" aria-expanded="false">
+            <span>What is your shipping policy?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We offer free shipping on all orders over $50 within the US. International shipping is available to 40+ countries with express options. All orders are packaged in temperature-controlled insulation to preserve freshness during transit.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal-card">
+          <button class="faq-question" aria-expanded="false">
+            <span>How long do the dates stay fresh?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Our Medjool dates have a shelf life of 3–6 months at room temperature when sealed, and up to 12 months when refrigerated. We recommend keeping them in an airtight container away from direct sunlight for optimal freshness.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal-card">
+          <button class="faq-question" aria-expanded="false">
+            <span>Do you offer custom corporate gifting?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely! We specialize in bespoke corporate gifting solutions. We can custom-brand boxes with your company logo, include personalized messages, and arrange bulk orders for any occasion. Contact us for a tailored quote.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal-card">
+          <button class="faq-question" aria-expanded="false">
+            <span>Are your products certified organic?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Our dates are grown with minimal intervention using traditional farming methods. While not all varieties carry organic certification, they contain zero pesticides, zero additives, and zero preservatives. We're committed to purity above all else.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="section newsletter-section">
+    <div class="newsletter-inner">
+      <div class="newsletter-orb"></div>
+      <span class="section-label">Stay Connected</span>
+      <h2 class="newsletter-title">Join The <span class="gold-text">Sweet Circle</span></h2>
+      <p>Exclusive offers, new arrivals, and stories from our farms — delivered to your inbox.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" placeholder="Enter your email address…" class="newsletter-input" id="newsletter-email" required />
+        <button type="submit" class="btn-primary">Subscribe</button>
+      </form>
+      <p class="newsletter-note">🔒 No spam, ever. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title reveal-text">We'd Love To <span class="gold-text">Hear From You</span></h2>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-info reveal-slide-left">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>Our Address</strong>
+              <p>Premium Date District, Suite 100<br />Dubai, United Arab Emirates</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <strong>Email Us</strong>
+              <p>hello@sweetmedjools.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <strong>Call Us</strong>
+              <p>+971 4 000 0000</p>
+            </div>
+          </div>
+          <div class="contact-social">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            </a>
+          </div>
+        </div>
+        <form class="contact-form reveal-slide-right" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input type="text" id="contact-name" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-email-field">Email</label>
+              <input type="email" id="contact-email-field" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contact-subject">Subject</label>
+            <input type="text" id="contact-subject" placeholder="How can we help?" />
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" rows="5" placeholder="Tell us everything…"></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-full">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="Sweet Medjools" class="footer-logo" />
+        <p>Nature's finest luxury dates, delivered to your door with love and craftsmanship.</p>
+        <div class="footer-badges">
+          <span>🌿 100% Natural</span>
+          <span>🚢 Worldwide Shipping</span>
+          <span>🏆 Award-Winning</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#products">All Products</a>
+          <a href="#categories">Collections</a>
+          <a href="#gifts">Gift Boxes</a>
+          <a href="#products">Best Sellers</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#story">Our Story</a>
+          <a href="#why">Why Us</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Shipping Policy</a>
+          <a href="#">Returns & Refunds</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Sweet Medjools. All rights reserved. Crafted with ❤️ for date lovers worldwide.</p>
+      <div class="footer-payment">
+        <span>💳 Visa</span>
+        <span>💳 Mastercard</span>
+        <span>💳 PayPal</span>
+        <span>💳 Apple Pay</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ QUICK VIEW MODAL ============ -->
+  <div id="modal-overlay" class="modal-overlay"></div>
+  <div id="quick-view-modal" class="quick-view-modal">
+    <button id="modal-close" class="modal-close">✕</button>
+    <div class="modal-content">
+      <div class="modal-image">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <div class="modal-details">
+        <span id="modal-cat" class="product-category"></span>
+        <h2 id="modal-name"></h2>
+        <div class="product-stars">★★★★★ <span id="modal-reviews"></span></div>
+        <div class="modal-price">
+          <span id="modal-price" class="product-price"></span>
+        </div>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div class="modal-qty">
+          <button class="qty-btn" id="qty-minus">−</button>
+          <span id="qty-value">1</span>
+          <button class="qty-btn" id="qty-plus">+</button>
+        </div>
+        <button id="modal-add-cart" class="btn-gold btn-full">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CHECKOUT MODAL ============ -->
+  <div id="checkout-overlay" class="modal-overlay"></div>
+  <div id="checkout-modal" class="checkout-modal">
+    <button id="checkout-close" class="modal-close">✕</button>
+    <div class="checkout-header">
+      <div class="logo-wrapper checkout-logo-wrap">
+        <img src="assets/images/logo.png" alt="Sweet Medjools" class="checkout-logo" />
+      </div>
+      <div class="checkout-steps">
+        <div class="checkout-step active" id="step-1-ind">
+          <span>1</span> Details
+        </div>
+        <div class="checkout-step-divider"></div>
+        <div class="checkout-step" id="step-2-ind">
+          <span>2</span> Payment
+        </div>
+        <div class="checkout-step-divider"></div>
+        <div class="checkout-step" id="step-3-ind">
+          <span>3</span> Confirm
+        </div>
+      </div>
+    </div>
+    <div id="checkout-step-1" class="checkout-step-content">
+      <h3>Shipping Details</h3>
+      <div class="checkout-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="co-fname" placeholder="First name" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="co-lname" placeholder="Last name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="co-email" placeholder="email@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="co-phone" placeholder="+1 (000) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label>Street Address</label>
+          <input type="text" id="co-address" placeholder="Street address" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" id="co-city" placeholder="City" />
+          </div>
+          <div class="form-group">
+            <label>Country</label>
+            <input type="text" id="co-country" placeholder="Country" />
+          </div>
+        </div>
+        <button class="btn-primary btn-full" id="step-1-next">Continue to Payment →</button>
+      </div>
+    </div>
+    <div id="checkout-step-2" class="checkout-step-content" style="display:none">
+      <h3>Payment Information</h3>
+      <div class="checkout-form">
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" id="co-card" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expiry Date</label>
+            <input type="text" placeholder="MM/YY" maxlength="5" id="co-expiry" />
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="text" placeholder="123" maxlength="3" id="co-cvv" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Name on Card</label>
+          <input type="text" placeholder="As it appears on card" id="co-cardname" />
+        </div>
+        <div class="payment-methods">
+          <span>Secure payment powered by</span>
+          <div class="payment-icons">
+            <span>💳 Visa</span>
+            <span>💳 MC</span>
+            <span>💳 PayPal</span>
+            <span>🍎 Pay</span>
+          </div>
+        </div>
+        <button class="btn-primary btn-full" id="step-2-next">Review Order →</button>
+        <button class="btn-ghost btn-full" id="step-2-back">← Back</button>
+      </div>
+    </div>
+    <div id="checkout-step-3" class="checkout-step-content" style="display:none">
+      <div class="order-success">
+        <div class="success-icon">🎉</div>
+        <h3>Order Confirmed!</h3>
+        <p>Thank you for choosing Sweet Medjools. Your luxury dates are being prepared with the utmost care and will be on their way to you shortly.</p>
+        <div class="order-number">Order #SM-<span id="order-num"></span></div>
+        <p class="success-note">A confirmation email has been sent to you. Estimated delivery: 3–5 business days.</p>
+        <button class="btn-primary" id="continue-shopping">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST NOTIFICATION ============ -->
+  <div id="toast" class="toast"></div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
